@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevenueOS AI — Software Engineering Foundations</title>
+<style>
+
+:root {
+  /* Typography */
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+
+  /* Spacing */
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+}
+
+/* Neural Terminal */
+:root,
+[data-theme="dark"] {
+  --background: #111613;
+  --surface: #1c241e;
+  --text: #e8eae2;
+  --muted: #98a79b;
+  --border: #39453b;
+
+  --positive: #b6d982;
+  --negative: #e7b18d;
+  --caution: #e9c58d;
+  --neutral: #80d2c2;
+}
+
+/* Scientific Editorial */
+[data-theme="light"] {
+  --background: #f7f6f2;
+  --surface: #ffffff;
+  --text: #292c27;
+  --muted: #686d63;
+  --border: #d9d9d1;
+
+  --positive: #326856;
+  --negative: #9a554a;
+  --caution: #936c32;
+  --neutral: #476a8c;
+}
+
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:16px/1.65 var(--font-sans)}main{max-width:1040px;margin:auto;padding:40px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--border);padding-bottom:20px}h1{font-size:36px;line-height:1.2;letter-spacing:-1px;margin:32px 0 12px}h2{font-size:24px;margin-top:0}h3{font-size:17px;margin:26px 0 8px}p{margin:10px 0 18px}small,.muted{color:var(--muted)}.eyebrow{font:12px var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}button{cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:3px;color:var(--text);font:14px var(--font-sans);padding:12px 15px}button:hover{border-color:var(--muted)}button:focus-visible,a:focus-visible{outline:2px solid var(--neutral);outline-offset:3px}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:36px;margin-top:34px}nav{display:flex;flex-direction:column;gap:7px;align-self:start;position:sticky;top:20px}nav button{text-align:left;line-height:1.5}nav button[aria-pressed=true]{color:var(--positive);border-color:var(--positive)}nav small{display:block;font:11px var(--font-mono);margin-top:4px}article{min-width:0}code,pre{font-family:var(--font-mono)}code{font-size:.88em;color:var(--neutral)}pre{font-size:13px;line-height:1.75;background:var(--surface);padding:18px;overflow:auto;border-left:2px solid var(--border)}pre code{color:var(--text);font-size:inherit}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:11px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:400}.table-scroll{overflow:auto}ul,ol{padding-left:22px}li{padding:5px 0}.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0}.flow span{font:14px var(--font-mono);padding:12px;background:var(--surface);border-bottom:2px solid var(--neutral)}.flow b{font-weight:400;color:var(--muted)}.note{border-left:2px solid var(--positive);padding-left:18px;margin:24px 0}.path{font:12px var(--font-mono);color:var(--muted);overflow-wrap:anywhere;margin-bottom:16px}footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}a{color:var(--neutral)}[hidden]{display:none!important}@media(max-width:700px){main{padding:24px 16px}h1{font-size:29px}.layout{grid-template-columns:1fr;gap:26px}nav{position:static;display:grid;grid-template-columns:1fr 1fr}nav small{font-size:10px}header .eyebrow{font-size:10px}}@media print{nav,header button{display:none}.layout{display:block}article[hidden]{display:block!important}article{break-before:page}article:first-of-type{break-before:auto}body{background:var(--background)}main{padding:0}pre{white-space:pre-wrap}}
+
+details{margin:20px 0}summary{cursor:pointer;color:var(--neutral);padding:10px 0}details[open]>summary{margin-bottom:10px}.reference-nav{display:flex;flex-direction:column;gap:7px}.reference-nav button{display:block;width:100%;margin:7px 0}@media(max-width:700px){.reference-nav{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">RevenueOS AI / Field Notes</span><button id="theme" type="button">Light theme</button></header>
+<h1>Build strong software engineering foundations</h1>
+<p class="muted">Learn to reason about correctness, data structures, algorithms, tests, systems, and delivery through the code of your GTM game. React lessons and the codebase map are included as references.</p>
+<p><a href="../">Open the game</a></p>
+<div class="layout">
+<nav aria-label="Guide topics">
+<button type="button" data-panel="swe-foundations" aria-controls="swe-foundations" aria-pressed="true">01 / Strong foundations<small>What you should be able to explain</small></button>
+<button type="button" data-panel="swe-reasoning" aria-controls="swe-reasoning" aria-pressed="false">02 / Correctness<small>Invariants and edge cases</small></button>
+<button type="button" data-panel="swe-data" aria-controls="swe-data" aria-pressed="false">03 / Data structures<small>Arrays, objects, references</small></button>
+<button type="button" data-panel="swe-algorithms" aria-controls="swe-algorithms" aria-pressed="false">04 / Algorithms<small>Complexity and exhaustive search</small></button>
+<button type="button" data-panel="swe-design" aria-controls="swe-design" aria-pressed="false">05 / Software design<small>Boundaries and trade-offs</small></button>
+<button type="button" data-panel="swe-testing" aria-controls="swe-testing" aria-pressed="false">06 / Testing and debugging<small>Reproduction and evidence</small></button>
+<button type="button" data-panel="swe-network" aria-controls="swe-network" aria-pressed="false">07 / HTTP and security<small>Requests and trust boundaries</small></button>
+<button type="button" data-panel="swe-database" aria-controls="swe-database" aria-pressed="false">08 / Databases<small>Persistence and consistency</small></button>
+<button type="button" data-panel="swe-systems" aria-controls="swe-systems" aria-pressed="false">09 / Systems and async<small>Processes, clocks, event loops</small></button>
+<button type="button" data-panel="swe-git" aria-controls="swe-git" aria-pressed="false">10 / Git and delivery<small>Identity, CI, deployment</small></button>
+<details class="reference-nav"><summary>Programming and React basics</summary>
+<button type="button" data-panel="browser-basics" aria-controls="browser-basics" aria-pressed="false">01 / The browser<small>HTML, CSS, JavaScript</small></button>
+<button type="button" data-panel="javascript-basics" aria-controls="javascript-basics" aria-pressed="false">02 / Read the data<small>Variables, objects, functions</small></button>
+<button type="button" data-panel="typescript-basics" aria-controls="typescript-basics" aria-pressed="false">03 / Read the types<small>Strings, numbers, allowed values</small></button>
+<button type="button" data-panel="component-basics" aria-controls="component-basics" aria-pressed="false">04 / Components<small>JSX and props</small></button>
+<button type="button" data-panel="state-basics" aria-controls="state-basics" aria-pressed="false">05 / Changing the screen<small>State and events</small></button>
+<button type="button" data-panel="input-trace" aria-controls="input-trace" aria-pressed="false">06 / Follow one answer<small>A complete step-by-step trace</small></button>
+</details><details class="reference-nav"><summary>Architecture and reference</summary>
+<button type="button" data-panel="overview" aria-controls="overview" aria-pressed="false">01 / Start here<small>Structure and data flow</small></button>
+<button type="button" data-panel="controller" aria-controls="controller" aria-pressed="false">02 / Game controller<small>MatrixGame.tsx</small></button>
+<button type="button" data-panel="interface" aria-controls="interface" aria-pressed="false">03 / Interface<small>LevelChallenge + ConfusionMatrix</small></button>
+<button type="button" data-panel="math" aria-controls="math" aria-pressed="false">04 / Mathematics<small>calculations.ts + scenarios.ts</small></button>
+<button type="button" data-panel="generation" aria-controls="generation" aria-pressed="false">05 / Random scenarios<small>Generation and solvability</small></button>
+<button type="button" data-panel="design" aria-controls="design" aria-pressed="false">06 / Themes and styling<small>App.tsx + CSS tokens</small></button>
+<button type="button" data-panel="development" aria-controls="development" aria-pressed="false">07 / Run and learn<small>Commands, tests, Docker</small></button>
+</details>
+</nav>
+<article id="swe-foundations" aria-labelledby="swe-foundations-title">
+<h2 id="swe-foundations-title">What “strong SWE foundations” means</h2>
+<p>A software engineer with strong foundations can explain how a program works, identify why it fails, and make changes with evidence that they are correct. Knowing a framework’s vocabulary is only one part of that.</p>
+<p>Use this game as a small system to investigate. Each topic below teaches an underlying idea, shows where it appears in your code, and gives you a concrete exercise. The browser and React syntax lessons remain under “Programming and React basics” if any notation feels unfamiliar.</p>
+<table><thead><tr><th>Foundation</th><th>You can demonstrate it when you can…</th></tr></thead><tbody>
+<tr><td>Programming and correctness</td><td>Trace values, define valid states, and handle edge cases.</td></tr><tr><td>Data structures</td><td>Choose representations that make operations clear and safe.</td></tr><tr><td>Algorithms</td><td>Explain both correctness and how work grows with input size.</td></tr><tr><td>Software design</td><td>Separate responsibilities and explain the boundaries.</td></tr><tr><td>Testing and debugging</td><td>Reproduce failures and test behavior independently.</td></tr><tr><td>Networking and security</td><td>Trace a request and distinguish public code from trusted server logic.</td></tr><tr><td>Databases</td><td>Design persistent records and protect consistency.</td></tr><tr><td>Operating systems and concurrency</td><td>Reason about processes, memory, scheduling, and asynchronous work.</td></tr><tr><td>Git and delivery</td><td>Explain source history, identity, reproducible builds, and deployment.</td></tr>
+</tbody></table>
+<h3>A useful way to study</h3><ol><li>Predict an outcome before running the code.</li><li>Trace the relevant values on paper or in a debugger.</li><li>Run an experiment and compare it with your prediction.</li><li>Explain an edge case and a trade-off.</li><li>Write a test or a short explanation that another engineer can review.</li></ol>
+<div class="note">This is a practical introduction, not a claim that one project covers all of computer science. Trees, graphs, recursion, deeper OS internals, distributed systems, and larger system design deserve separate study as your projects grow.</div>
+<details><summary>First exercise: explain Start Challenge without saying “React handles it.”</summary><p>A click invokes a handler. It generates scenario data, clears editable answers, records a timestamp 60 seconds ahead, and changes the game status to playing. State updates cause a render. An effect establishes the interval that checks the deadline.</p></details>
+</article>
+<article id="swe-reasoning" aria-labelledby="swe-reasoning-title" hidden>
+<h2 id="swe-reasoning-title">Program reasoning: what must stay true?</h2>
+<p>An <strong>invariant</strong> is a condition that must remain true at a relevant point in a program. Start by stating these conditions in ordinary language.</p>
+<pre><code>TP + FN = actual relevant leads
+FP + TN = actual irrelevant leads
+TP + FN + FP + TN = total leads
+all four counts are non-negative integers</code></pre><p>Changing the threshold changes the predictions, but not the dataset’s actual labels. Therefore the first two totals stay constant across all slider positions.</p>
+<h3>Preconditions and postconditions</h3><p>A precondition describes what a function expects. A postcondition describes what it guarantees. For <code>getConfusionMatrix(leads, threshold)</code>, inputs should contain valid relevance labels and scores; the returned counts should sum to the number of leads.</p>
+<h3>Why the loop counts each lead exactly once</h3><p>A lead is either relevant or irrelevant. Its score is either at least the threshold or below it. These two binary choices create four mutually exclusive cases. The loop increments exactly one matrix cell per lead, so after processing n leads the counts sum to n.</p>
+<h3>Boundary cases</h3><ul><li>A score equal to the threshold qualifies because the comparison is <code>&gt;=</code>.</li><li>With no qualified leads, precision has a zero denominator and is undefined. The UI shows N/A.</li><li>A blank answer is not zero. Converting <code>''</code> with <code>Number()</code> too early would erase that distinction.</li><li>The submission guard prevents a manual click and timeout from grading the same attempt twice.</li></ul>
+<details><summary>Exercise: at threshold 100, must every lead be rejected?</summary><p>No. A lead with score 100 still qualifies. The generated dataset permits that score. Reason from the comparison, not from an assumption about the endpoint.</p></details>
+<div class="path">Read: calculations.ts → getTotals(), safeDivide(); scenarios.ts → getConfusionMatrix(); MatrixGame.tsx → submit()</div>
+</article>
+<article id="swe-data" aria-labelledby="swe-data-title" hidden>
+<h2 id="swe-data-title">Data structures: represent the problem well</h2>
+<p>A data structure organizes values so the operations you need are straightforward. Your game uses several simple structures.</p>
+<table><thead><tr><th>Representation</th><th>Why it fits</th><th>Trade-off</th></tr></thead><tbody><tr><td><code>Lead[]</code> array</td><td>Store and scan all leads in sequence.</td><td>Finding a lead by ID with a scan takes up to n checks.</td></tr><tr><td><code>Matrix</code> object</td><td>Access four named counts directly.</td><td>Only models aggregate counts; it does not retain individual leads.</td></tr><tr><td><code>Inputs</code> object</td><td>Retrieve an answer by its field name.</td><td>A broad string-key type permits misspelled keys unless validated.</td></tr><tr><td><code>Set</code> in tests</td><td>Detect duplicate lead IDs using the number of distinct IDs.</td><td>Uses additional memory for those IDs.</td></tr></tbody></table>
+<h3>Arrays versus keyed lookup</h3><p>For 100 leads, a scan is easy to understand and inexpensive. If a larger system repeatedly fetches leads by ID, building a <code>Map&lt;number, Lead&gt;</code> may be appropriate. Map lookup is typically efficient, but the index consumes memory and must stay consistent with updates.</p>
+<h3>Copies and shared references</h3><pre><code>const original = { precision: '60.0' }
+const alias = original
+const copy = { ...original }
+
+alias.precision = '70.0' // Changes original too.
+copy.precision = '80.0'  // Does not change original.</code></pre><p>The spread creates a shallow copy. That is enough for the current answer object because its values are strings. If it contained nested objects or arrays, those nested references would still be shared.</p>
+<details><summary>Exercise: why does submission copy inputs?</summary><p>It keeps the submitted answers separate from later edits. With the current string-valued input object, a shallow copy records a sufficient snapshot.</p></details>
+<div class="path">Read: calculations.ts → Matrix; scenarios.ts → Lead, Inputs; tests/scenarios.test.mjs → Set of IDs</div>
+</article>
+<article id="swe-algorithms" aria-labelledby="swe-algorithms-title" hidden>
+<h2 id="swe-algorithms-title">Algorithms and complexity: count the work</h2>
+<p>Big O describes how resource use grows as the input grows. It is not a measurement of elapsed milliseconds.</p>
+<h3>A single matrix calculation</h3><p><code>getConfusionMatrix()</code> scans n leads and does a fixed amount of work per lead: <strong>O(n) time</strong>. It stores four counters: <strong>O(1) auxiliary space</strong>, excluding the input dataset.</p>
+<h3>Finding every valid threshold</h3><p>Checking T thresholds over n leads is <strong>O(T × n)</strong>. This game uses T = 101 and n = 100: 10,100 lead classifications. With the threshold range fixed, the growth in n alone is O(n), but keeping T explicit explains the work more clearly.</p>
+<h3>Budget optimization</h3><p>With segment capacities a, b, and c, enumeration checks <strong>(a + 1)(b + 1)(c + 1)</strong> allocations. If each capacity is at most m, this is O(m³) for three segments. With k segments, naive enumeration can grow as O((m + 1)ᵏ).</p><p>Exhaustive search is suitable here because the game deliberately keeps capacities small. A bigger problem may call for dynamic programming or an optimization solver. Changing algorithms is useful when the actual constraints justify it.</p>
+<h3>Correctness before optimization</h3><p>The optimizer visits every allowed combination, discards invalid ones, and retains the best feasible profit. This directly establishes optimality for the enumerated problem. A heuristic that sorts only by conversion probability does not: costs, revenue, and availability also matter.</p>
+<details><summary>Exercise: capacities are 4, 4, and 10. How many combinations are checked?</summary><p>(4 + 1) × (4 + 1) × (10 + 1) = 275. Zero contacts is one of the choices for every segment.</p></details>
+<div class="path">Read: scenarios.ts → getConfusionMatrix(), generateScenario(), findOptimalAllocations()</div>
+</article>
+<article id="swe-design" aria-labelledby="swe-design-title" hidden>
+<h2 id="swe-design-title">Design: put each responsibility somewhere clear</h2>
+<p>A useful module boundary lets you understand or change one part without understanding everything at once.</p>
+<table><thead><tr><th>Concern</th><th>Owner</th><th>Example change</th></tr></thead><tbody><tr><td>Mathematics</td><td><code>calculations.ts</code></td><td>Add a new metric.</td></tr><tr><td>Scenario rules</td><td><code>scenarios.ts</code></td><td>Change generated dataset constraints.</td></tr><tr><td>Game lifecycle</td><td><code>MatrixGame.tsx</code></td><td>Change practice behavior.</td></tr><tr><td>Presentation</td><td><code>LevelChallenge.tsx</code>, CSS</td><td>Change labels or input layout.</td></tr></tbody></table>
+<h3>Pure functions are easier to reason about</h3><p><code>getMetrics(matrix)</code> produces the same result for the same matrix and does not change the page or its input. You can test it without a browser. Random generation and clock reads depend on outside state, so they need more care.</p><p><code>generateScenario(random)</code> accepts the random-number function as an input. The app supplies randomness; tests supply a reproducible generator. This is a small example of dependency injection.</p>
+<h3>Model states explicitly</h3><p><code>'ready' | 'playing' | 'review'</code> expresses the lifecycle clearly. The type limits valid labels, while handlers and effects enforce valid behavior. It does not automatically stop intervals or prohibit duplicate submissions.</p>
+<h3>Know the current trade-offs</h3><p>There are only five mechanics, so simple branches are readable. Each generated scenario currently bundles data for all five levels, even though one is displayed. This is acceptable at this scale; a more elaborate engine would add complexity before it solves a demonstrated problem.</p>
+<details><summary>Exercise: where should you add a maximum allowed outreach cost?</summary><p>Define and enforce the rule in scenario/allocation logic so scoring and optimization agree. The UI can display it, but a label alone cannot enforce it.</p></details>
+</article>
+<article id="swe-testing" aria-labelledby="swe-testing-title" hidden>
+<h2 id="swe-testing-title">Testing and debugging: turn guesses into evidence</h2>
+<p>A test needs an input, an action, and an independently justified expected result. Repeating the implementation’s formula without questioning it can reproduce the same mistake in both places.</p>
+<h3>Three levels of checks</h3><ul><li><strong>Unit checks:</strong> known matrices produce the expected metrics; blank answers stay incorrect.</li><li><strong>Property checks:</strong> for every generated scenario, labels are preserved, counts sum correctly, and at least one valid threshold exists.</li><li><strong>Integration or browser checks:</strong> starting reveals a challenge, timeout submits once, and practice leaves best score unchanged. The current mathematical tests do not automate these browser interactions.</li></ul>
+<h3>Reproduce random failures</h3><p>The tests use seeded randomness so a scenario can be generated again. If a bug occurs only for one dataset, record that seed, reduce the case, and add a regression test.</p>
+<h3>A debugging procedure</h3><ol><li>Describe expected behavior precisely.</li><li>Reproduce the failure with minimal steps.</li><li>Inspect the input and intermediate values at the boundary where behavior diverges.</li><li>Form one hypothesis and change one thing to test it.</li><li>Fix the cause, add a useful regression check, and rerun affected checks.</li></ol>
+<p>Use browser DevTools for events and state-related behavior, and terminal tests for pure calculations. Type checking catches type mismatches; lint finds selected code issues; neither proves business logic correct.</p>
+<details><summary>Exercise: a computed profit is 185.00000000000003. Is the algorithm necessarily wrong?</summary><p>No. Binary floating-point arithmetic cannot represent every decimal exactly. A comparison may need a small tolerance. Currency systems often use carefully defined integer minor units or decimal arithmetic; the game uses tolerances and two-decimal display.</p></details>
+<div class="path">Read: tests/scenarios.test.mjs; run npm test, npm run build, npm run lint</div>
+</article>
+<article id="swe-network" aria-labelledby="swe-network-title" hidden>
+<h2 id="swe-network-title">HTTP, hosting, and trust boundaries</h2>
+<p>A deployed frontend is a collection of files served over HTTP. The game’s JavaScript runs in the visitor’s browser after those files arrive.</p>
+<div class="flow"><span>Browser</span><b>→ GET →</b><span>Hosting server</span><b>→ HTML / JS / CSS →</b><span>Browser executes app</span></div>
+<ol><li>The browser resolves the hostname through DNS.</li><li>It establishes a connection; HTTPS protects traffic using TLS.</li><li>It requests the page with an HTTP method such as GET.</li><li>The server returns a status, headers, and content.</li><li>The browser loads referenced assets and runs the application.</li></ol>
+<h3>Understand a project URL</h3><p>For <code>https://USERNAME.github.io/revenueos-field-notes/</code>, the repository name is a path prefix. Asset URLs must include that prefix. The deploy script supplies the prefix to Vite when building.</p><p>A 404 means the requested resource was not found. A failed JavaScript asset request can leave a blank page even when the HTML request succeeded. Check the Network and Console tabs separately.</p>
+<h3>Authentication, authorization, and public code</h3><p><strong>Authentication</strong> establishes who you are. <strong>Authorization</strong> determines what that identity may do. Your GitHub credentials authorize publishing; visitors do not need those credentials to load a public website.</p><p>Frontend source, generated bundles, and embedded values are visible to visitors. There are no secrets to hide in a client bundle. A real competitive leaderboard would need server-side validation; a browser-only score is not trusted proof of performance.</p>
+<details><summary>Exercise: can GitHub Pages run a database query on the server for this app?</summary><p>Not as part of the static Pages deployment. It serves the built files. Persistent accounts or server-validated scores would require a separate backend or service.</p></details>
+</article>
+<article id="swe-database" aria-labelledby="swe-database-title" hidden>
+<h2 id="swe-database-title">Persistence and database foundations</h2>
+<p>The game currently has no database. State disappears on reload. That makes it a useful starting point for deciding what actually needs persistence.</p>
+<table><thead><tr><th>Location</th><th>Lifetime / scope</th><th>Appropriate use</th></tr></thead><tbody><tr><td>React state</td><td>Current mounted application.</td><td>Live input and timer display.</td></tr><tr><td>Browser local storage</td><td>Can survive reloads on that browser and origin.</td><td>Personal preferences or a local best; users can edit or clear it.</td></tr><tr><td>Server database</td><td>Shared persistent records, depending on the system.</td><td>Accounts, attempt history, trusted leaderboards.</td></tr></tbody></table>
+<h3>A hypothetical relational design</h3><pre><code>users(id PRIMARY KEY, display_name)
+scenarios(id PRIMARY KEY, version, scenario_data)
+attempts(id PRIMARY KEY, user_id, scenario_id, score, submitted_at)</code></pre><p>This is an exercise, not an implemented feature. Primary keys identify records. Foreign keys can ensure an attempt refers to an existing user and scenario. Keep the scenario version or full generated data so an old result remains explainable after rules change.</p>
+<h3>Transactions and indexes</h3><p>A transaction groups changes so they succeed or fail together. If recording an attempt and updating a stored best score must stay consistent, perform the related writes atomically. Handle concurrent attempts deliberately.</p><p>An index can speed up queries such as fetching a user’s recent attempts. Indexes consume storage and make writes more expensive, so choose them for actual query patterns.</p>
+<details><summary>Exercise: two tabs both read best = 100, then save 200 and 150. What can go wrong?</summary><p>A read-then-write design can end with 150 even though 200 is higher. A backend should use an appropriate atomic update or transaction rather than trusting each client’s stale read.</p></details>
+</article>
+<article id="swe-systems" aria-labelledby="swe-systems-title" hidden>
+<h2 id="swe-systems-title">Processes, memory, and asynchronous work</h2>
+<p>A process is an executing program with resources managed by the operating system. Your terminal’s Node/Vite process serves the app. The browser runs the frontend in its own execution environment. They are separate programs, even on the same laptop.</p>
+<h3>Memory and files are different</h3><p>React state occupies runtime memory. Saving a source file writes to the filesystem. A source-code change does not automatically preserve the state of a visitor’s running game.</p>
+<h3>The event loop and timers</h3><p>Normal JavaScript handlers for this UI run one at a time on the browser’s main thread. Asynchronous APIs can schedule later work. <code>setInterval(..., 100)</code> requests recurring callbacks; it does not guarantee a callback exactly every 100 milliseconds. Busy work or a background tab can delay it.</p><p>The game recalculates remaining time from a deadline instead of subtracting one per callback. That avoids accumulating interval drift. It still cannot force submission while the browser is suspended; when execution resumes, the next check sees the deadline has passed.</p>
+<h3>Cleanup and races</h3><p>Clearing an interval releases recurring work when it is no longer needed. A click and timeout may arrive close together. The submission ref prevents both handlers from recording the same attempt, even though the handlers run sequentially.</p><p>The current deadline uses <code>Date.now()</code>, a wall clock that can change if the system clock changes. A monotonic clock such as <code>performance.now()</code> is another design choice when measuring elapsed time within a page.</p>
+<details><summary>Exercise: what happens if matrix calculation blocks the main thread for five seconds?</summary><p>The UI can become unresponsive and timer callbacks are delayed. A deadline-based timer catches up when execution resumes. For genuinely heavy work, consider reducing computation or moving it to a worker.</p></details>
+</article>
+<article id="swe-git" aria-labelledby="swe-git-title" hidden>
+<h2 id="swe-git-title">Git, identity, and delivering a working system</h2>
+<p><strong>Git</strong> records source history locally. <strong>GitHub</strong> hosts a remote repository. <strong>GitHub Actions</strong> runs automation. <strong>GitHub Pages</strong> serves the published build. These are related but separate tools.</p>
+<div class="flow"><span>Edit</span><b>→</b><span>Stage</span><b>→</b><span>Commit</span><b>→</b><span>Push</span><b>→</b><span>Build and deploy</span></div>
+<pre><code>git status       # Inspect current changes.
+git diff         # Review unstaged edits.
+git add PATH     # Select content for the next commit.
+git commit       # Record the staged snapshot locally.
+git push         # Send commits to the configured remote.</code></pre>
+<h3>Three identities to distinguish</h3><ul><li><strong>Repository owner:</strong> the GitHub account or organization containing the repository.</li><li><strong>Commit author:</strong> the name and email recorded in the commit.</li><li><strong>Authenticated account:</strong> the credentials authorizing a push.</li></ul><p>Changing a commit email does not change the account used to authenticate. Repository-local author settings and an explicit personal credential can keep a personal project separate from company defaults.</p>
+<h3>Source is not the deployed build</h3><p><code>src/</code> contains editable source. <code>dist/</code> contains generated files for the browser. The workflow installs from the lockfile, runs tests and lint, builds the app and guide, then publishes the resulting artifact.</p><p>Check the deployment result rather than assuming that pushing means the website updated. A failed test or build stops the deploy script before publication.</p>
+<h3>Reproducibility</h3><p><code>package-lock.json</code> records dependency resolutions; <code>npm ci</code> installs according to it. Pinning Node and action revisions reduces avoidable variation. It does not remove every external dependency or guarantee future success.</p>
+<details><summary>Exercise: the commit is visible on GitHub, but the site is still old. Where do you look?</summary><p>With the current branch deployment, pushing main is not enough: run npm run deploy. Then inspect the Pages build/deployment in GitHub Actions and confirm the latest gh-pages commit was deployed. Consider browser caching after deployment succeeds.</p></details>
+<div class="note"><strong>Practice explaining a change:</strong> state the problem, show the relevant code path, identify an edge case, describe the validation, and name a trade-off. This is how fundamentals become visible in engineering work.</div>
+</article>
+<article id="browser-basics" aria-labelledby="browser-basics-title" hidden>
+<h2 id="browser-basics-title">1. What actually runs in the browser?</h2>
+<p>Start with the page you can see: a heading, a timer, a matrix, and a button. Three web technologies work together to produce it.</p>
+<table><thead><tr><th>Technology</th><th>Its job</th><th>Example in this game</th></tr></thead><tbody><tr><td>HTML</td><td>Describe the page’s elements.</td><td>A heading, an input, a button.</td></tr><tr><td>CSS</td><td>Control how those elements look.</td><td>Colors, spacing, and the matrix grid.</td></tr><tr><td>JavaScript</td><td>Respond to events and calculate values.</td><td>Handle Start, check answers, update the timer.</td></tr></tbody></table>
+<h3>Where do React and TypeScript fit?</h3><p><strong>React</strong> is a JavaScript library for describing interfaces using components. <strong>TypeScript</strong> adds checks to JavaScript code while you develop it. The browser ultimately executes JavaScript, not TypeScript type declarations.</p>
+<div class="flow"><span>index.html</span><b>→</b><span>main.tsx</span><b>→</b><span>App</span><b>→</b><span>MatrixGame</span></div>
+<p>During development, Vite serves the project at <code>localhost:5173</code> and transforms the source into code the browser can execute. During a production build, Vite creates the files in <code>dist/</code>.</p>
+<h3>Read this small piece from main.tsx</h3><pre><code>createRoot(document.getElementById('root')!).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;,
+)</code></pre><ol><li><code>document</code> represents the browser’s page.</li><li><code>getElementById('root')</code> finds the element where the application will appear.</li><li><code>!</code> tells TypeScript we expect that element to exist. It does not check it at runtime.</li><li><code>createRoot(...)</code> connects React to that element.</li><li><code>.render(...)</code> tells React what to display.</li><li><code>&lt;App /&gt;</code> refers to our App component.</li></ol><p><code>StrictMode</code> enables extra development checks. It can repeat some work in development to help expose unsafe code.</p>
+<details><summary>Check your understanding: does the browser need a database to show this game?</summary><p>No. The current game runs in the browser. It generates its scenarios locally and keeps scores in memory.</p></details>
+<div class="note"><strong>Try it:</strong> open <code>src/App.tsx</code>, change the visible header text, save, and look at the running app. Then restore the text. This changes the page content without changing the game’s rules.</div>
+</article>
+<article id="javascript-basics" aria-labelledby="javascript-basics-title" hidden>
+<h2 id="javascript-basics-title">2. Values, objects, and functions</h2>
+<p>Before reading the React code, get comfortable with the data the game uses. These examples are simplified teaching examples based on your project.</p>
+<h3>A variable names a value</h3><pre><code>const tp = 36
+const title = 'Recover the Metrics'
+const practice = false</code></pre><p><code>36</code> is a number, the quoted title is a string, and <code>false</code> is a boolean. <code>const</code> means you cannot assign a different value to that variable. It does not freeze the contents of objects.</p>
+<h3>An object groups related values</h3><pre><code>const matrix = {
+  tp: 36,
+  fn: 35,
+  fp: 24,
+  tn: 85,
+}
+
+matrix.tp          // 36
+matrix.tp + matrix.fp // 60 qualified leads</code></pre><p>The names <code>tp</code> and <code>fp</code> are object keys. A dot accesses the value for a known key. Brackets also work: <code>matrix['tp']</code> returns 36. Brackets are useful when the key comes from another variable.</p>
+<h3>A function takes inputs and returns an answer</h3><pre><code>function precision(tp: number, fp: number) {
+  return tp / (tp + fp)
+}
+
+precision(36, 24) // 0.6</code></pre><p><code>tp</code> and <code>fp</code> are parameters: names for the inputs. <code>return</code> sends the result back to whoever called the function. The <code>: number</code> annotations are TypeScript checks.</p><p>Multiplying <code>0.6</code> by 100 gives 60%. The project’s <code>getMetrics()</code> calculates ratios; the interface converts them to percentages.</p>
+<h3>An array stores a sequence</h3><pre><code>const names = ['precision', 'recall', 'accuracy', 'f1']
+names[0] // 'precision'
+
+names.map(name =&gt; name.toUpperCase())
+// ['PRECISION', 'RECALL', 'ACCURACY', 'F1']</code></pre><p>Array positions start at zero. <code>.map()</code> calls a function for each item and returns a new array. The arrow <code>=&gt;</code> is a compact way to write a function. The game uses <code>.map()</code> to turn metric names into input elements.</p>
+<details><summary>Check your understanding: what does matrix.fn + matrix.tn produce?</summary><p>120: the total rejected leads, including 35 relevant leads rejected by mistake and 85 irrelevant leads rejected correctly.</p></details>
+</article>
+<article id="typescript-basics" aria-labelledby="typescript-basics-title" hidden>
+<h2 id="typescript-basics-title">3. What TypeScript is checking</h2>
+<p>JavaScript supplies the behavior. TypeScript helps you spot mismatched values and misspelled fields before you run the application.</p>
+<h3>Read the matrix type one line at a time</h3><pre><code>type MatrixKey = 'tp' | 'fn' | 'fp' | 'tn'
+type Matrix = Record&lt;MatrixKey, number&gt;</code></pre><p><code>type</code> defines a name for a type. The vertical bar means “or”: a <code>MatrixKey</code> must be one of those four strings. <code>Record&lt;MatrixKey, number&gt;</code> means an object with each of those keys holding a number.</p><pre><code>const valid: Matrix = { tp: 36, fn: 35, fp: 24, tn: 85 }
+
+// TypeScript would flag these examples:
+// const badKey: MatrixKey = 'precision'
+// const badMatrix: Matrix = { tp: '36', fn: 35, fp: 24, tn: 85 }</code></pre><p><code>'36'</code> is a string. <code>36</code> is a number. That distinction matters when calculating.</p>
+<h3>Why can an input still contain a string?</h3><pre><code>type Inputs = Record&lt;string, string&gt;
+
+const inputs: Inputs = { precision: '60.0' }</code></pre><p>Browser input values arrive as strings. Keeping them that way lets the game distinguish an empty field (<code>''</code>) from zero (<code>'0'</code>). The grading code checks the string before interpreting it as a number.</p>
+<h3>Read the game status type</h3><pre><code>type GameStatus = 'ready' | 'playing' | 'review'</code></pre><p>This limits the named states to three choices. It catches typos such as <code>'playng'</code>. It does not itself enforce that a timer stops in review; the application’s logic must do that.</p>
+<details><summary>Check your understanding: does a type validate what someone types in the browser?</summary><p>No. Type declarations are removed from the executable code. Functions such as <code>metricCorrect()</code> perform runtime checks on actual answers.</p></details>
+</article>
+<article id="component-basics" aria-labelledby="component-basics-title" hidden>
+<h2 id="component-basics-title">4. Components, JSX, and props</h2>
+<p>A React component is a function that describes part of the interface. Its name starts with a capital letter.</p>
+<h3>A tiny teaching example</h3><pre><code>function ScoreLabel() {
+  return &lt;p&gt;Session best&lt;/p&gt;
+}</code></pre><p><code>&lt;p&gt;...&lt;/p&gt;</code> is JSX, syntax that lets us describe interface elements inside JavaScript or TypeScript. A <code>.tsx</code> file supports TypeScript and JSX together.</p><p>React uses the returned description to create and update browser elements. A render means React calls components to work out what the interface should show; it does not mean a full page reload.</p>
+<h3>Curly braces insert a JavaScript expression</h3><pre><code>function ScoreLabel() {
+  const score = 680
+  return &lt;p&gt;Session best: {score} pts&lt;/p&gt;
+}</code></pre><p>The browser shows “Session best: 680 pts”. Text outside braces is literal text; the expression inside braces supplies a value.</p>
+<h3>Props are inputs passed to a component</h3><pre><code>function ScoreLabel({ score }: { score: number }) {
+  return &lt;p&gt;Session best: {score} pts&lt;/p&gt;
+}
+
+// Used inside another component:
+&lt;ScoreLabel score={680} /&gt;</code></pre><p><code>{ score }</code> extracts the <code>score</code> property from the props object. The second <code>{ score: number }</code> describes that object’s type.</p>
+<h3>Find the same pattern in your game</h3><pre><code>&lt;LevelChallenge
+  level={level}
+  scenario={data}
+  inputs={inputs}
+  onChange={handleChange}
+  // Other props omitted in this shortened example.
+/&gt;</code></pre><p><code>MatrixGame</code> is the parent. <code>LevelChallenge</code> is the child. Values flow down through props. A function can also be a prop: the child calls <code>onChange</code> to report an edit to its parent.</p>
+<details><summary>Check your understanding: what is the difference between onChange={handleChange} and onChange={handleChange()}?</summary><p>The first passes the function for later use. The second calls it immediately during rendering and passes whatever it returns. Event handlers usually need the first form or an arrow function.</p></details>
+</article>
+<article id="state-basics" aria-labelledby="state-basics-title" hidden>
+<h2 id="state-basics-title">5. State: how the screen changes</h2>
+<p>A normal variable can hold a value, but assigning to it does not ask React to update the interface. React state is remembered between renders and gives you a setter that requests an update.</p>
+<h3>A line from MatrixGame.tsx</h3><pre><code>const [remaining, setRemaining] = useState(60)</code></pre><table><thead><tr><th>Piece</th><th>Meaning</th></tr></thead><tbody><tr><td><code>useState(60)</code></td><td>Create state whose initial value is 60.</td></tr><tr><td><code>remaining</code></td><td>The value for this render.</td></tr><tr><td><code>setRemaining</code></td><td>A function that requests a new state value.</td></tr><tr><td><code>[a, b]</code></td><td>Array destructuring: give names to the two returned values.</td></tr></tbody></table>
+<pre><code>setRemaining(59)</code></pre><p>React schedules an update. On the next render, <code>remaining</code> is 59 and the timer text reflects it. The setter does not change the <code>remaining</code> variable inside the code that is already running.</p>
+<h3>The Start button changes state</h3><pre><code>// Shortened from the game's start function:
+setInputs({})
+setRemaining(60)
+setStatus('playing')</code></pre><p>These calls clear answers, reset the visible time, and select the playing screen. React can batch several updates together.</p>
+<h3>State selects what appears</h3><pre><code>// Simplified example:
+return status === 'ready'
+  ? &lt;button onClick={() =&gt; start()}&gt;Start Challenge&lt;/button&gt;
+  : &lt;p&gt;The challenge has started.&lt;/p&gt;</code></pre><p><code>condition ? a : b</code> means “use a if the condition is true; otherwise use b.” The real component uses this pattern to switch between instructions and the game.</p>
+<details><summary>Check your understanding: why does the personal best reset when you refresh?</summary><p>It is only held in component state. A reload starts the application again. There is no database or browser-storage persistence for the score.</p></details>
+</article>
+<article id="input-trace" aria-labelledby="input-trace-title" hidden>
+<h2 id="input-trace-title">6. Trace one answer from typing to grading</h2>
+<p>Follow a precision answer of <code>60.0</code>. This connects the earlier lessons using the actual patterns from your game.</p>
+<h3>Step 1: read the current answer</h3><pre><code>value={inputs[key] ?? ''}</code></pre><p>When <code>key</code> is <code>'precision'</code>, brackets read <code>inputs.precision</code>. If it is missing, <code>?? ''</code> supplies an empty string. This controls what the input displays.</p>
+<h3>Step 2: receive the browser event</h3><pre><code>onChange={e =&gt; onChange(key, e.target.value)}</code></pre><p><code>e</code> is the change event. <code>e.target.value</code> is the field’s text. After the last keystroke, the child reports <code>onChange('precision', '60.0')</code>. The parent passed <code>handleChange</code> as this callback.</p>
+<h3>Step 3: update the parent’s answers</h3><pre><code>setInputs(previous =&gt; ({ ...previous, [key]: value }))</code></pre><ul><li><code>previous =&gt; ...</code> asks React to calculate from the latest previous answers.</li><li><code>{ ...previous }</code> copies the existing fields into a new object.</li><li><code>[key]: value</code> sets the field named by <code>key</code>.</li><li>The parentheses around the object let the arrow function return it directly.</li></ul><p>If <code>previous</code> was <code>{ recall: '50.7' }</code>, the result is <code>{ recall: '50.7', precision: '60.0' }</code>. Creating a new object preserves the previous state value.</p>
+<h3>Step 4: React renders the updated field</h3><p>The new <code>inputs</code> passes down as props. The input’s <code>value</code> now reads <code>'60.0'</code>. This cycle is why it is called a controlled input.</p>
+<h3>Step 5: submit and compare</h3><p>Submission calls <code>gradeLevel()</code> with the answers, current scenario, and remaining time. For metrics, <code>metricCorrect()</code> compares the numeric answer with the expected percentage rounded to one decimal place. Blank fields do not count as zero.</p>
+<h3>Step 6: keep the scored attempt</h3><p>The game copies the submitted inputs into a result, saves it in <code>submission</code>, and changes <code>status</code> to <code>'review'</code>. Later practice results are stored separately.</p>
+<div class="flow"><span>Type</span><b>→</b><span>Event</span><b>→</b><span>State</span><b>→</b><span>Render</span><b>→</b><span>Grade</span></div>
+<details><summary>Check your understanding: why not update inputs.precision directly?</summary><p>That mutates the existing object without asking React to render. Use the setter with a new object so React can process the update and previous state stays intact.</p></details>
+<div class="note"><strong>Next:</strong> open “Architecture and reference” in the navigation. The existing timer, generation, and scoring explanations will be easier to follow now that the underlying syntax is familiar.</div>
+</article>
+<article id="overview" aria-labelledby="overview-title" hidden>
+<h2 id="overview-title">One frontend, three responsibilities</h2>
+<p>The application runs entirely in your browser using React and TypeScript. There is no backend or database. React state holds the current answers, theme, and session best; refreshing the page resets them.</p>
+<div class="flow" aria-label="Component hierarchy"><span>main.tsx</span><b>→</b><span>App.tsx</span><b>→</b><span>MatrixGame.tsx</span></div>
+<p><code>main.tsx</code> attaches React to the HTML root. <code>App.tsx</code> provides the header and theme. <code>MatrixGame.tsx</code> coordinates the game, passes data to the level interface, and displays the solution after submission.</p>
+<div class="table-scroll"><table><thead><tr><th>File under src/</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td><code>main.tsx</code></td><td>Starts React and imports global CSS.</td></tr>
+<tr><td><code>App.tsx</code></td><td>Page shell and theme toggle.</td></tr>
+<tr><td><code>features/confusion-matrix/MatrixGame.tsx</code></td><td>State, countdown, submission, practice, progression.</td></tr>
+<tr><td><code>features/confusion-matrix/LevelChallenge.tsx</code></td><td>Five level interfaces and their worked solutions.</td></tr>
+<tr><td><code>features/confusion-matrix/ConfusionMatrix.tsx</code></td><td>Reusable editable or read-only matrix.</td></tr>
+<tr><td><code>features/confusion-matrix/calculations.ts</code></td><td>Matrix types, totals, metrics, safe division.</td></tr>
+<tr><td><code>features/confusion-matrix/scenarios.ts</code></td><td>Scenario generation, business rules, optimization, grading.</td></tr>
+<tr><td><code>features/confusion-matrix/challenges.ts</code></td><td>Original reconstruction example and template.</td></tr>
+</tbody></table></div>
+<h3>Follow one user action</h3><ol><li>You edit an input in <code>LevelChallenge</code>.</li><li>Its callback updates <code>inputs</code> in <code>MatrixGame</code>.</li><li>React renders the updated value back into the input.</li><li>On submission, <code>gradeLevel()</code> checks the answers against the current scenario.</li><li>The saved result and <code>Walkthrough</code> appear in review mode.</li></ol>
+</article>
+<article id="controller" aria-labelledby="controller-title" hidden>
+<div class="path">src/features/confusion-matrix/MatrixGame.tsx</div><h2 id="controller-title">The game controller</h2>
+<div class="flow"><span>ready</span><b>→ Start →</b><span>playing</span><b>→ Submit / timeout →</b><span>review</span></div>
+<p>The controller owns the changing data. It renders instructions while ready, controls while playing, and results plus a walkthrough while reviewing.</p>
+<table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td><code>level</code></td><td>Index 0–4. Index 1 is the displayed Level 2.</td></tr><tr><td><code>data</code></td><td>The current generated scenario and its solutions.</td></tr><tr><td><code>inputs</code></td><td>The player’s editable answer strings.</td></tr><tr><td><code>threshold</code></td><td>The slider’s current value.</td></tr><tr><td><code>remaining</code></td><td>The timer’s displayed seconds.</td></tr><tr><td><code>submission</code></td><td>Saved inputs, threshold, score, and remaining time for the scored attempt.</td></tr><tr><td><code>practiceResult</code></td><td>A separate practice result.</td></tr><tr><td><code>bestScore</code></td><td>Highest scored attempt during this session.</td></tr></tbody></table>
+<h3>Why use a deadline?</h3><pre><code>deadline.current = Date.now() + 60_000
+
+remaining = Math.max(
+  0,
+  Math.ceil((deadline.current - Date.now()) / 1000)
+)</code></pre><p>An interval checks the clock every 100 milliseconds. The timer measures elapsed time instead of assuming every interval fires exactly on schedule. The effect cleans up its interval after submission or when its dependencies change.</p>
+<h3>The hooks in this file</h3><ul><li><code>useState</code>: stores values whose changes should update the screen.</li><li><code>useRef</code>: holds the deadline and duplicate-submission guard without causing renders.</li><li><code>useEffect</code>: starts and cleans up the countdown interval.</li><li><code>useCallback</code>: keeps the submission function stable until its inputs change.</li></ul>
+<div class="note">Practice reuses <code>data</code> and writes to <code>practiceResult</code>. It never replaces the scored submission or updates the personal best. Slider exploration in review also leaves the saved result intact.</div>
+</article>
+<article id="interface" aria-labelledby="interface-title" hidden>
+<div class="path">LevelChallenge.tsx / ConfusionMatrix.tsx</div><h2 id="interface-title">Components receive data through props</h2><p><code>LevelChallenge</code> chooses the controls for the current level. It receives the scenario, current answers, and change callbacks from <code>MatrixGame</code>.</p>
+<table><thead><tr><th>Level</th><th>Interaction</th></tr></thead><tbody><tr><td>1 — Reconstruct the Matrix</td><td>Three missing whole-number counts.</td></tr><tr><td>2 — Recover the Metrics</td><td>Precision, recall, accuracy, and F1 percentage inputs.</td></tr><tr><td>3 — Find the Right Threshold</td><td>Slider with live matrix, metrics, and objective checks.</td></tr><tr><td>4 — Model Showdown</td><td>Two matrices and a model selection.</td></tr><tr><td>5 — Maximize Business Value</td><td>Contact counts by segment and live expected profit.</td></tr></tbody></table>
+<h3>Controlled inputs</h3><pre><code>value={inputs[key] ?? ''}
+onChange={event =&gt; onChange(key, event.target.value)}</code></pre><p>React state supplies the displayed value. Typing calls the parent’s callback, which updates that state. The <code>?? ''</code> expression supplies an empty string when the answer does not exist yet.</p><p>Answers stay as strings during editing: <code>""</code> means unanswered, while <code>"0"</code> means zero. They are interpreted as numbers when validating or calculating.</p>
+<h3>One matrix, several uses</h3><p><code>ConfusionMatrix</code> uses CSS Grid for its rows and columns. It can show given values, editable cells, a read-only matrix, or a completed review with correct/incorrect feedback. <code>StaticMatrix</code> is a small wrapper that configures it for read-only use.</p>
+<h3>The solution page</h3><p><code>Walkthrough</code> uses the same scenario as grading. It displays formulas with the actual values from the attempt. For Level 2, it also explains how each metric relates to lead handoff quality, missed suitable prospects, and sales capacity.</p>
+</article>
+<article id="math" aria-labelledby="math-title" hidden>
+<div class="path">calculations.ts / scenarios.ts</div><h2 id="math-title">Math stays separate from rendering</h2><pre><code>type MatrixKey = 'tp' | 'fn' | 'fp' | 'tn'
+type Matrix = Record&lt;MatrixKey, number&gt;</code></pre><p>TypeScript requires each matrix to contain all four named keys with numeric values. These types help catch mistakes during the build; they do not perform runtime input validation.</p>
+<table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td><code>getTotals()</code></td><td>Calculates actual and predicted totals.</td></tr><tr><td><code>getMetrics()</code></td><td>Returns precision, recall, accuracy, and F1 as ratios.</td></tr><tr><td><code>safeDivide()</code></td><td>Returns null for a zero denominator; the UI shows N/A.</td></tr><tr><td><code>getConfusionMatrix()</code></td><td>Counts classifications for a lead dataset and threshold.</td></tr><tr><td><code>allocationValue()</code></td><td>Checks budget/count constraints and calculates expected profit.</td></tr><tr><td><code>findOptimalAllocations()</code></td><td>Enumerates the small allocation space, retaining all ties for best profit.</td></tr><tr><td><code>gradeLevel()</code></td><td>Applies the current level’s scoring rules.</td></tr></tbody></table>
+<h3>Scoring</h3><p>Levels 1–4 award up to 300 base points in proportion to answers or objectives satisfied. Level 5 awards the share of optimal expected profit, provided the allocation is valid.</p><pre><code>base  = round(300 × fraction)
+bonus = fullyCorrect ? 10 × remainingSeconds : 0
+score = base + bonus</code></pre>
+<h3>Percentages and rounding</h3><p>Metrics are calculated as ratios, multiplied by 100, and rounded to one decimal place for display and answer comparison. For example, <code>36 / 71 × 100</code> becomes <code>50.7%</code>.</p><div class="note">The interface requests one decimal place. Grading accepts numerically equivalent entries such as <code>60</code> and <code>60.0</code>; a trailing decimal is not required by validation.</div>
+<p><code>gradeAnswers()</code> is an older reconstruction-only helper in calculations.ts. The current five-level flow uses <code>gradeLevel()</code>.</p>
+</article>
+<article id="generation" aria-labelledby="generation-title" hidden>
+<div class="path">scenarios.ts → generateScenario()</div><h2 id="generation-title">Random numbers, consistent mathematics</h2><p>A new scored attempt generates a scenario once. Those numbers stay stable during play, review, and practice. Choosing “New scenario” starts a fresh scored attempt with fresh data.</p>
+<ol><li><strong>Reconstruction:</strong> generate the four solution counts first, then derive the report totals, clues, and solution steps. The clues therefore agree with the answer.</li><li><strong>Metrics:</strong> generate a complete matrix, then calculate all four correct percentages from it.</li><li><strong>Threshold:</strong> construct 100 leads with a known feasible cutoff. Vary their fit scores, then check every integer threshold from 0 through 100 to obtain the complete valid set.</li><li><strong>Showdown:</strong> create a higher-recall model and a higher-precision model on the same population. Vary counts and capacity and randomly swap their A/B positions. Exactly one meets both requirements.</li><li><strong>Business value:</strong> vary costs, conversion probabilities, availability, and budget. Search every permitted allocation to calculate the optimum. Multiple equally optimal answers are accepted.</li></ol>
+<h3>Why keep fixed examples?</h3><p>The original scenarios remain as defaults and test fixtures. The live game passes its generated scenario into grading explicitly. This gives the tests predictable examples while playthroughs vary.</p>
+<h3>Repeatable randomness in tests</h3><pre><code>generateScenario()              // Uses Math.random in the game
+generateScenario(seededRandom) // Predictable sequence in tests</code></pre><p>Accepting a random-number function lets the test suite reproduce the same generated scenarios and investigate a failure without depending on chance.</p>
+</article>
+<article id="design" aria-labelledby="design-title" hidden>
+<div class="path">App.tsx / index.css / design/tokens.css / MatrixGame.css</div><h2 id="design-title">Themes use semantic CSS variables</h2><p><code>App.tsx</code> changes the document’s <code>data-theme</code> attribute. CSS uses that attribute to select Neural Terminal or Scientific Editorial.</p><pre><code>document.documentElement.dataset.theme = theme
+
+/* Components refer to meaning, not literal colors. */
+.tp { color: var(--positive); }
+.fn { color: var(--caution); }
+.fp { color: var(--negative); }
+.tn { color: var(--muted); }</code></pre>
+<table><thead><tr><th>File</th><th>What to change there</th></tr></thead><tbody><tr><td><code>design/tokens.css</code></td><td>Palette, font families, spacing tokens.</td></tr><tr><td><code>index.css</code></td><td>Global typography, page width, header, basic buttons.</td></tr><tr><td><code>MatrixGame.css</code></td><td>Matrix grid, timer, level controls, results, responsive layouts.</td></tr></tbody></table>
+<p>The main content area is approximately 680px wide. Numbers and formulas use the monospace token. Both themes share the same layout and semantic mapping.</p><p class="muted"><code>App.css</code> and the starter images under <code>src/assets</code> are leftover starter assets; the current interface does not use them.</p>
+</article>
+<article id="development" aria-labelledby="development-title" hidden>
+<h2 id="development-title">Run, inspect, and learn</h2><p>Run these commands from the project directory:</p><pre><code>cd /Users/sandy/Documents/personal/revenueos-field-notes
+
+npm run dev    # Development server: localhost:5173
+npm test       # Mathematics, generation, and scoring checks
+npm run build  # TypeScript checks + production build
+npm run lint   # Common code issues
+npm run preview # Preview the built application</code></pre>
+<h3>What the tests cover</h3><p><code>tests/scenarios.test.mjs</code> checks fixed examples and 200 reproducible generated scenarios. It verifies lead counts, valid thresholds, model requirements, optimal allocations, rounding, blank answers, and scoring. These are mathematical tests; they do not simulate browser clicks or visually inspect layouts.</p>
+<h3>Docker</h3><pre><code>docker compose up --build</code></pre><p>The Dockerfile uses Node 22 and installs dependencies. Compose runs the Vite development server on port 5173, mounts the project into the container, and keeps container dependencies in a separate volume.</p>
+<h3>A useful reading order</h3><ol><li><code>App.tsx</code>: learn components, state, and theme effects.</li><li><code>MatrixGame.tsx</code>: follow the three game states and event handlers.</li><li><code>LevelChallenge.tsx</code>: understand props and controlled inputs.</li><li><code>calculations.ts</code>: read the pure mathematical functions.</li><li><code>scenarios.ts</code>: follow generation, exhaustive search, and scoring.</li><li><code>tests/scenarios.test.mjs</code>: see concrete examples of expected behavior.</li></ol>
+<h3>Where to make common changes</h3><table><thead><tr><th>Change</th><th>Start with</th></tr></thead><tbody><tr><td>Instructions or score rules</td><td><code>scenarios.ts</code></td></tr><tr><td>Level controls or GTM explanations</td><td><code>LevelChallenge.tsx</code></td></tr><tr><td>Timer or practice behavior</td><td><code>MatrixGame.tsx</code></td></tr><tr><td>Matrix layout</td><td><code>ConfusionMatrix.tsx</code> and <code>MatrixGame.css</code></td></tr><tr><td>Colors and fonts</td><td><code>design/tokens.css</code></td></tr></tbody></table>
+</article>
+</div>
+<footer>Software engineering foundations and codebase guide · No network connection or additional dependencies required. Use your browser’s Print command to print all sections.</footer>
+</main>
+<script>
+const topicButtons = document.querySelectorAll('button[data-panel]');
+const panels = document.querySelectorAll('article');
+topicButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    topicButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    panels.forEach(panel => { panel.hidden = panel.id !== button.dataset.panel; });
+  });
+});
+const themeButton = document.getElementById('theme');
+function updateTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Light theme' : 'Dark theme';
+}
+themeButton.addEventListener('click', () => updateTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+updateTheme('dark');
+</script>
+</body>
+</html>
