@@ -63,10 +63,32 @@ metrics, and scoring. They do not automate browser interaction or visual review.
 
 ## GitHub Pages
 
-`.github/workflows/deploy.yml` installs dependencies from the lockfile, tests,
-lints, builds, and deploys `dist/` on pushes to `main`. Pages must use GitHub
-Actions as its build source. The Pages action supplies `VITE_BASE_PATH` so assets
-work under the repository's URL prefix as well as a root site.
+The source repository is `sclauguico/revenueos-field-notes`. Pages serves the
+built website from the root of the `gh-pages` branch. This does not require the
+personal account's OAuth credential to have the extra `workflow` scope.
+
+To publish an update:
+
+```sh
+git add PATHS_YOU_CHANGED
+git commit -m "Describe the change"
+git push
+npm run deploy
+```
+
+`npm run deploy` selects the existing `sclauguico` GitHub CLI credential for
+this process, runs tests and lint, builds with the project URL prefix, and
+publishes to `gh-pages` while preserving deployment-branch history. It does
+not change the globally active GitHub login. Review and commit source changes
+before deployment; pushing source to `main` alone does not deploy the site.
+
+The repository-local Git credential helper also selects `sclauguico`, while
+commit authorship is set only in this repository. Other repositories retain
+their existing account and author configuration.
+
+A future GitHub Actions workflow is provided at `docs/deploy-pages.example.yml`.
+Enabling it requires a credential with permission to upload workflow files and
+switching the Pages build source to GitHub Actions.
 
 To check a project-path build locally:
 
