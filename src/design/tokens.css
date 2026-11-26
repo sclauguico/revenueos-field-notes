@@ -1,0 +1,41 @@
+
+:root {
+  /* Typography */
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+
+  /* Spacing */
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+}
+
+/* Neural Terminal */
+:root,
+[data-theme="dark"] {
+  --background: #111613;
+  --surface: #1c241e;
+  --text: #e8eae2;
+  --muted: #98a79b;
+  --border: #39453b;
+
+  --positive: #b6d982;
+  --negative: #e7b18d;
+  --caution: #e9c58d;
+  --neutral: #80d2c2;
+}
+
+/* Scientific Editorial */
+[data-theme="light"] {
+  --background: #f7f6f2;
+  --surface: #ffffff;
+  --text: #292c27;
+  --muted: #686d63;
+  --border: #d9d9d1;
+
+  --positive: #326856;
+  --negative: #9a554a;
+  --caution: #936c32;
+  --neutral: #476a8c;
+}

@@ -1,0 +1,21 @@
+@import './design/tokens.css';
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); font-family: var(--font-sans); }
+main { max-width: 744px; margin: 0 auto; padding: 32px; }
+p { color: var(--muted); line-height: 1.6; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 1px solid var(--border); border-radius: 3px; padding: 11px 16px; color: var(--text); background: var(--surface); }
+button:hover { border-color: var(--muted); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--neutral); outline-offset: 4px; }
+button.primary { background: var(--positive); color: var(--background); border-color: var(--positive); font-weight: 600; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 28px; margin: 0; letter-spacing: -0.7px; }
+h2 { font-size: 23px; margin: 12px 0; }
+h3 { font-size: 16px; margin: 0 0 10px; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; margin-bottom: 30px; border-bottom: 1px solid var(--border); }
+.site-header button { font-family: var(--font-mono); font-size: 11px; padding: 8px 10px; white-space: nowrap; }
+@media (max-width: 540px) { main { padding: 20px 14px; } h1 { font-size: 24px; } .site-header .eyebrow { font-size: 10px; } }
+
+.site-footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; }
+.site-footer a { color: var(--neutral); }
